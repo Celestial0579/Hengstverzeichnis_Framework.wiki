@@ -14,27 +14,44 @@ im Repository — hier eine praxisorientierte Schritt-für-Schritt-Anleitung.
 ## Variante A: Installation mit Docker (empfohlen)
 
 1. Repository auf den Server klonen bzw. Release herunterladen.
-2. `.env.example` nach `.env` kopieren und Werte anpassen:
+2. Start-Skript ausführen:
    ```bash
-   cp .env.example .env
+   ./docker-start.sh
    ```
-3. Ein sicheres Datenbank-Passwort (`DB_PASS`) sowie einen `APP_KEY` setzen.
-   Der `APP_KEY` wird für die Verschlüsselung sensibler Daten (z. B.
-   SMTP-Passwort) benötigt und lässt sich so generieren:
-   ```bash
-   php -r "echo bin2hex(random_bytes(32)) . PHP_EOL;"
-   ```
+   Das Skript legt beim ersten Aufruf automatisch eine `.env` aus
+   `.env.example` an und generiert ein sicheres Datenbank-Passwort
+   (`DB_PASS`/`DB_ROOT_PASS`) sowie den `APP_KEY` (wird für die
+   Verschlüsselung sensibler Daten, z. B. SMTP-Passwort, benötigt). Baut und
+   startet danach die Container. Ein erneuter Aufruf verwendet die
+   bestehende `.env` weiter, statt sie zu überschreiben.
+3. Im Browser aufrufen: `http://<server>:8080` (Port siehe `docker-compose.yml`).
+   Ohne weitere Konfiguration führt der Setup-Wizard durch Verbandsname und
+   ersten Admin-Account (Datenbankverbindung ist bereits fertig eingerichtet).
 4. **Optional – vollautomatische Ersteinrichtung:** Werden zusätzlich
    `SITE_NAME`, `ADMIN_USERNAME`, `ADMIN_EMAIL` und `ADMIN_PASSWORD` in der
-   `.env` gesetzt, wird beim ersten Start automatisch die Datenbank
-   eingerichtet und der erste Admin-Account angelegt — der Setup-Wizard
-   entfällt dann komplett. Ohne diese Variablen führt der Wizard im Browser
-   durch die Einrichtung.
-5. Container starten:
-   ```bash
-   docker compose up -d --build
-   ```
-6. Im Browser aufrufen: `http://<server>:8080` (Port siehe `docker-compose.yml`).
+   `.env` gesetzt (vor dem ersten Start), wird beim ersten Aufruf automatisch
+   die Datenbank eingerichtet und der erste Admin-Account angelegt — der
+   Setup-Wizard entfällt dann komplett.
+
+Nützliche Folgebefehle: `./docker-start.sh logs` (Logs des App-Containers),
+`./docker-start.sh down` (Container stoppen).
+
+<details>
+<summary>Manuell, ohne Start-Skript</summary>
+
+```bash
+cp .env.example .env
+```
+
+Ein sicheres Datenbank-Passwort (`DB_PASS`) sowie einen `APP_KEY` setzen
+(Generierung z. B. mit `php -r "echo bin2hex(random_bytes(32)) . PHP_EOL;"`),
+dann Container starten:
+
+```bash
+docker compose up -d --build
+```
+
+</details>
 
 ## Variante B: Klassisches Webhosting (Setup-Wizard)
 
