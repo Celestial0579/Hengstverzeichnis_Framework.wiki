@@ -69,6 +69,12 @@ docker compose up -d --build
 6. Nach dem Absenden wird die Datenbank automatisch angelegt, das Schema
    importiert und der Admin-Account erstellt.
 
+Für Betreiber ohne Root-/SSH-Zugriff auf einem typischen
+Managed-Webhosting-Paket (z. B. Hetzner Webhosting, Strato, IONOS) gibt es
+eine ausführliche Schritt-für-Schritt-Anleitung inkl. Document-Root-Setup,
+Datenbank-Anlage im Kontrollpanel und Troubleshooting:
+[Deployment auf klassischem Managed Webhosting](Managed-Webhosting-Deployment).
+
 ## Nach der Ersteinrichtung: 2FA-Pflicht
 
 Direkt nach der Einrichtung wird der erste Login mit dem neuen Admin-Konto

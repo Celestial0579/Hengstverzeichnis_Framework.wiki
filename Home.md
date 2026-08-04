@@ -11,6 +11,7 @@ Datenmodell, Sicherheitskonzept) siehe [`docs/` im Repository](https://github.co
 ## Für Betreiber & Administratoren
 
 - [Installation und Ersteinrichtung](Installation-und-Ersteinrichtung)
+- [Deployment auf klassischem Managed Webhosting](Managed-Webhosting-Deployment) – z. B. Hetzner, Strato, IONOS
 - [Administration](Administration) – Dashboard, Pferde, Personen, Deckstationen, Einstellungen
 - [Benutzerverwaltung, Login & 2FA](Benutzerverwaltung-Login-2FA)
 - [Blutlinien-Zusammenführung (Match-Tool)](Blutlinien-Zusammenfuehrung)
