@@ -1,1 +1,27 @@
-Welcome to the Hengstverzeichnis_Framework wiki!
+# Hengstverzeichnis Framework – Wiki
+
+Willkommen im Wiki des **Hengstverzeichnis Framework** – einer
+Open-Source-Webanwendung zur Verwaltung und öffentlichen Darstellung von
+Blutlinien/Stammbäumen in der Pferdezucht.
+
+Diese Doku richtet sich an **Betreiber/Administratoren** und **Endnutzer**
+der Anwendung. Für technische Entwicklerdokumentation (Architektur,
+Datenmodell, Sicherheitskonzept) siehe [`docs/` im Repository](https://github.com/Celestial0579/Hengstverzeichnis_Framework/tree/main/docs).
+
+## Für Betreiber & Administratoren
+
+- [Installation und Ersteinrichtung](Installation-und-Ersteinrichtung)
+- [Administration](Administration) – Dashboard, Pferde, Personen, Deckstationen, Einstellungen
+- [Benutzerverwaltung, Login & 2FA](Benutzerverwaltung-Login-2FA)
+- [Blutlinien-Zusammenführung (Match-Tool)](Blutlinien-Zusammenfuehrung)
+- [Papierkorb](Papierkorb)
+- [DSGVO-Verwaltung](DSGVO-Verwaltung)
+
+## Für Endnutzer / Besucher
+
+- [Benutzerhandbuch: Der öffentliche Hengstkatalog](Benutzerhandbuch)
+
+## Weitere Ressourcen
+
+- [Haupt-README (Konfiguration, Umgebungsvariablen)](https://github.com/Celestial0579/Hengstverzeichnis_Framework#readme)
+- [Entwicklerdokumentation](https://github.com/Celestial0579/Hengstverzeichnis_Framework/tree/main/docs)

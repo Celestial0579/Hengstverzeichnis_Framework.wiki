@@ -1,0 +1,102 @@
+# Installation und Ersteinrichtung
+
+Diese Seite richtet sich an Betreiber, die eine eigene Instanz des
+Hengstverzeichnis Framework aufsetzen möchten. Für alle technischen Details
+zu Umgebungsvariablen siehe auch die [README.md](https://github.com/Celestial0579/Hengstverzeichnis_Framework#konfiguration)
+im Repository — hier eine praxisorientierte Schritt-für-Schritt-Anleitung.
+
+## Voraussetzungen
+
+- Ein Server mit **Docker & Docker Compose** (empfohlen), *oder*
+- Klassisches Webhosting mit **PHP 8.3**, der PDO-MySQL-Erweiterung und
+  **MySQL/MariaDB**
+
+## Variante A: Installation mit Docker (empfohlen)
+
+1. Repository auf den Server klonen bzw. Release herunterladen.
+2. `.env.example` nach `.env` kopieren und Werte anpassen:
+   ```bash
+   cp .env.example .env
+   ```
+3. Ein sicheres Datenbank-Passwort (`DB_PASS`) sowie einen `APP_KEY` setzen.
+   Der `APP_KEY` wird für die Verschlüsselung sensibler Daten (z. B.
+   SMTP-Passwort) benötigt und lässt sich so generieren:
+   ```bash
+   php -r "echo bin2hex(random_bytes(32)) . PHP_EOL;"
+   ```
+4. **Optional – vollautomatische Ersteinrichtung:** Werden zusätzlich
+   `SITE_NAME`, `ADMIN_USERNAME`, `ADMIN_EMAIL` und `ADMIN_PASSWORD` in der
+   `.env` gesetzt, wird beim ersten Start automatisch die Datenbank
+   eingerichtet und der erste Admin-Account angelegt — der Setup-Wizard
+   entfällt dann komplett. Ohne diese Variablen führt der Wizard im Browser
+   durch die Einrichtung.
+5. Container starten:
+   ```bash
+   docker compose up -d --build
+   ```
+6. Im Browser aufrufen: `http://<server>:8080` (Port siehe `docker-compose.yml`).
+
+## Variante B: Klassisches Webhosting (Setup-Wizard)
+
+1. Dateien auf den Server hochladen. **Wichtig:** Das Docroot des Webservers
+   muss auf den Ordner `public/` zeigen (nicht auf das Projekt-Root!), damit
+   `src/`, `config/` und `database/` nicht öffentlich erreichbar sind.
+2. Der Ordner `config/` muss für den Webserver-Prozess **beschreibbar** sein
+   (der Wizard legt dort `db_config.php` mit den Zugangsdaten ab).
+3. Die Domain aufrufen — ohne vorhandene Konfiguration leitet die App
+   automatisch auf `/setup` weiter.
+4. Im Formular Datenbank-Zugangsdaten eintragen (Host, Port, DB-Name,
+   Benutzer, Passwort), optional SSL/TLS zur Datenbank aktivieren.
+5. Verbandsnamen sowie Benutzername/E-Mail/Passwort für den ersten
+   Admin-Account eingeben.
+6. Nach dem Absenden wird die Datenbank automatisch angelegt, das Schema
+   importiert und der Admin-Account erstellt.
+
+## Nach der Ersteinrichtung: 2FA-Pflicht
+
+Direkt nach der Einrichtung wird der erste Login mit dem neuen Admin-Konto
+zur Einrichtung der **verpflichtenden Zwei-Faktor-Authentifizierung (2FA)**
+weitergeleitet (siehe [Benutzerverwaltung, Login & 2FA](Benutzerverwaltung-Login-2FA)).
+Erst danach ist das Konto vollständig nutzbar.
+
+## Betrieb hinter einem Reverse Proxy / Load Balancer
+
+Läuft die Anwendung hinter nginx, Traefik, Cloudflare oder einem weiteren
+Docker-Container, muss die Umgebungsvariable `TRUSTED_PROXIES` gesetzt
+werden, damit die echte Besucher-IP (für Audit-Log und Login-Rate-Limiting)
+sowie HTTPS korrekt erkannt werden:
+
+```env
+TRUSTED_PROXIES=172.16.0.0/12
+```
+
+Ohne diese Einstellung sieht die Anwendung nur die IP des Proxys — Details
+und Sicherheitshintergrund siehe README, Abschnitt „Reverse Proxy &
+Client-IP-Erkennung“.
+
+## Backups
+
+Für ein vollständiges Backup werden zwei Dinge benötigt:
+
+- **Die Datenbank** (enthält alle Pferde-, Personen-, Nutzer- und
+  Einstellungsdaten) — regulärer `mysqldump`/`mariabackup` der konfigurierten
+  Datenbank.
+- **Der Uploads-Ordner** (`public/uploads`, bei Docker das Volume
+  `uploads_data`) — enthält hochgeladene Pferdebilder.
+
+`config/db_config.php` (bei klassischem Hosting) bzw. die `.env`-Datei (bei
+Docker) enthalten Zugangsdaten und den `APP_KEY` und sollten getrennt vom
+Code, aber **niemals unverschlüsselt öffentlich**, gesichert werden. Ein
+Verlust des `APP_KEY` macht bereits verschlüsselt gespeicherte Werte (z. B.
+das SMTP-Passwort) unlesbar — diese müssten danach neu eingerichtet werden.
+
+## System-Reset
+
+Im Admin-Bereich unter **Systemeinstellungen** existiert eine Funktion zum
+vollständigen Zurücksetzen des Systems: Pferde, Personen, Deckstationen,
+Benutzer, Einstellungen und offene DSGVO-Anfragen werden gelöscht, das
+**Audit-Log bleibt erhalten**. Zur Bestätigung muss das Wort `RESET` in ein
+Textfeld eingegeben werden. Anschließend wird die Datenbank-Konfigurationsdatei
+entfernt und die App startet wieder im Setup-Modus. Dies ist **destruktiv und
+nicht umkehrbar** — nur zur Vorbereitung einer Neueinrichtung nutzen, z. B.
+beim Wechsel von einer Test- zu einer Produktivinstanz.
