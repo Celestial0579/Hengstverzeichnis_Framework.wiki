@@ -116,6 +116,27 @@ Session (siehe [docs/security.md](https://github.com/Celestial0579/Hengstverzeic
 ein nachträglicher Wechsel von HTTP auf HTTPS ist unproblematisch, invalidiert
 lediglich bestehende Sessions.
 
+## Schritt 7: Vertrauenswürdige Reverse-Proxy-IPs (nur falls nötig)
+
+Terminiert der Webserver des Hosters TLS **direkt** (der Normalfall bei den
+meisten Managed-Webhosting-Paketen), ist dieser Schritt **nicht nötig** —
+überspringen.
+
+Setzt der Hoster dagegen intern einen eigenen Reverse Proxy, Load Balancer
+oder ein CDN vor die eigentliche PHP-Ausführung (z. B. bei manchen
+Cloud-/Skalierungs-Tarifen), sieht die Anwendung sonst nur die IP dieses
+internen Proxys statt der echten Besucher-IP — das verfälscht Login-
+Rate-Limiting und Audit-Log-Einträge, und Sessions bekommen fälschlich das
+schwächere Cookie ohne `Secure`-Flag, obwohl der Besucher über HTTPS
+zugreift. Da auf diesem Deployment-Weg keine zuverlässigen Umgebungsvariablen
+zur Verfügung stehen (siehe oben), lässt sich der vom Hoster genutzte
+interne Proxy/IP-Bereich stattdessen direkt im Admin-Bereich eintragen:
+**Admin → Systemeinstellungen → „Vertrauenswürdige Reverse-Proxy-IPs"**
+(kommagetrennte IPs/CIDR-Netze). Den korrekten Wert liefert der
+Hoster-Support bzw. die Hoster-Dokumentation. **Ohne** vorgeschalteten
+Reverse Proxy dieses Feld unbedingt leer lassen — siehe Warnhinweis direkt
+im Formular.
+
 ## Cronjobs
 
 Nicht erforderlich. Schema-Änderungen (neue Spalten/Tabellen bei Updates)

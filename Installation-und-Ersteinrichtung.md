@@ -85,13 +85,18 @@ Erst danach ist das Konto vollständig nutzbar.
 ## Betrieb hinter einem Reverse Proxy / Load Balancer
 
 Läuft die Anwendung hinter nginx, Traefik, Cloudflare oder einem weiteren
-Docker-Container, muss die Umgebungsvariable `TRUSTED_PROXIES` gesetzt
-werden, damit die echte Besucher-IP (für Audit-Log und Login-Rate-Limiting)
-sowie HTTPS korrekt erkannt werden:
+Docker-Container, muss `TRUSTED_PROXIES` gesetzt werden, damit die echte
+Besucher-IP (für Audit-Log und Login-Rate-Limiting) sowie HTTPS korrekt
+erkannt werden — per Umgebungsvariable:
 
 ```env
 TRUSTED_PROXIES=172.16.0.0/12
 ```
+
+**Ohne zuverlässige Umgebungsvariablen** (z. B. auf klassischem
+Managed-Webhosting, siehe [Deployment auf klassischem Managed Webhosting](Managed-Webhosting-Deployment))
+lässt sich derselbe Wert alternativ unter **Admin → Systemeinstellungen →
+„Vertrauenswürdige Reverse-Proxy-IPs"** im Browser setzen.
 
 Ohne diese Einstellung sieht die Anwendung nur die IP des Proxys — Details
 und Sicherheitshintergrund siehe README, Abschnitt „Reverse Proxy &
