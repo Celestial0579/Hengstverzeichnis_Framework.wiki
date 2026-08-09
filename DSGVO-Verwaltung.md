@@ -19,15 +19,18 @@ verschickt (siehe [Administration](Administration#e-mail--smtp-einstellungen)).
 ## Bearbeitung im Admin-Bereich
 
 Für jede Anfrage zeigt die Übersicht automatisch **mögliche passende
-Personen** aus der `Personen`-Tabelle an (Abgleich über Name/Kontaktdaten),
-um die Zuordnung zu erleichtern.
+Personen** aus der `Personen`-Tabelle an (Abgleich über Name, Kontaktdaten
+und E-Mail-Adresse — Anfragen, die nur eine E-Mail nennen, finden die
+Person also ebenfalls), um die Zuordnung zu erleichtern.
 
 Verfügbare Aktionen pro Anfrage:
 
 - **Status setzen**: `Ausstehend` → `Bearbeitet` / `Abgelehnt`, mit internem
   Vermerk (nur intern sichtbar, nicht für den Anfragenden).
 - **Person anonymisieren**: Der Name der Person wird durch
-  „Anonymisierte Person (#ID)“ ersetzt, Kontaktdaten werden gelöscht — die
+  „Anonymisierte Person (#ID)“ ersetzt, sämtliche Kontakt- und Adressdaten
+  (Freitext, Straße, Hausnummer, PLZ, Ort, Land, E-Mail, Mitgliedsstatus)
+  werden gelöscht — die
   Zuordnung zu Pferden (Züchter-/Besitzerhistorie) bleibt jedoch bestehen,
   damit die Provenienz der Zuchtdaten nachvollziehbar bleibt, ohne dass die
   Person weiter identifizierbar ist. Empfohlen bei **Löschanfragen**, wenn

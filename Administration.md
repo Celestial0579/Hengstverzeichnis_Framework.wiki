@@ -20,7 +20,18 @@ Kern-Datenverwaltung. Jedes Pferd hat folgende Felder:
   System erfasst ist, nur Name/UELN als Platzhalter eintragen — sobald der
   Elternteil später selbst angelegt wird, schlägt das System die
   Verknüpfung automatisch vor (siehe [Blutlinien-Zusammenführung](Blutlinien-Zusammenfuehrung))
-- **Geburtsjahr**, **Farbe**, **Status** (aktiv / inaktiv / verstorben)
+- **Geburtsdatum** (vollständig; wenn gesetzt, wird das **Geburtsjahr**
+  automatisch daraus übernommen — bei Altbestand ohne bekanntes Datum bleibt
+  das Jahr direkt befüllbar), **Farbe**
+- **Geschlecht** (Hengst / Stute / Wallach; leer = unbekannt) und **Rasse**
+  (Freitext). Das Geschlecht steuert die Abstammungs-Validierung: eine Stute
+  kann nicht als Vater, ein Hengst/Wallach nicht als Mutter gewählt werden;
+  Pferde ohne Geschlechtsangabe bleiben überall wählbar
+- **Stockmaß** in cm (50–250)
+- **Zuchtstatus** (aktiv / inaktiv) und davon getrennt **Verstorben** mit
+  optionalem **Todesjahr** — ein Tier kann verstorben und zu Lebzeiten
+  dennoch als aktiv geführt sein. Ein eingetragenes Todesjahr setzt
+  „Verstorben" automatisch; ein Todesjahr vor dem Geburtsjahr wird abgelehnt
 - **Deckstation**: Auswahl einer erfassten Deckstation oder Freitext
 - **Beschreibung**: unterstützt einfache Formatierung (Überschriften, Fett/
   Kursiv, Links, Listen) über eine reduzierte Markdown-Syntax
@@ -32,15 +43,32 @@ Kern-Datenverwaltung. Jedes Pferd hat folgende Felder:
 Löschen verschiebt ein Pferd in den [Papierkorb](Papierkorb) (Soft-Delete,
 keine sofortige endgültige Löschung).
 
-Der öffentliche Katalog und die Pedigree-Ansicht zeigen nur Pferde mit
-`status = active`/`inactive`/`deceased`, die nicht im Papierkorb liegen.
+Der öffentliche Katalog und die Pedigree-Ansicht zeigen nur
+**veröffentlichte** Pferde (eigene Checkbox bzw. Massen-Veröffentlichung,
+erfordert das Recht „Veröffentlichen"), die nicht im Papierkorb liegen —
+Zucht- und Lebensstatus sind rein informativ und beeinflussen die
+Sichtbarkeit nicht.
+
+## Pferde per CSV importieren (`/admin/import/horses`)
+
+Bestandslisten (z. B. aus Excel/LibreOffice) lassen sich als CSV mit
+Vorschau importieren. Nur die Spalte `name` ist Pflicht; unterstützt werden
+u. a. `birth_year`, `birth_date` (ISO oder TT.MM.JJJJ), `color`, `sex`
+(auch deutsche Begriffe wie „Stute"), `breed`, `height_cm`, `status`
+(Zuchtstatus; der Alt-Wert `deceased` wird automatisch als „inaktiv +
+verstorben" übernommen), `deceased` (ja/nein), `death_year` sowie
+Abstammungs- und Deckstationsspalten. Fehlerhafte Zeilen werden in der
+Vorschau markiert und beim Import übersprungen.
 
 ## Personen verwalten (`/admin/persons`)
 
-Züchter, Besitzer und Halter als eigenständige Datensätze (Name,
-Kontaktinformationen als Freitext). Personen werden über die
-Pferde-Bearbeitungsmaske einem oder mehreren Pferden zugeordnet. Löschen
-verschiebt in den Papierkorb.
+Züchter, Besitzer und Halter als eigenständige Datensätze mit
+strukturierten Feldern: Straße, Hausnummer, PLZ, Ort, Land, E-Mail und
+Verbands-Mitgliedsstatus, dazu ein Freitextfeld für sonstige
+Kontaktinformationen (z. B. Telefon). **Öffentlich sichtbar sind nur Ort,
+Land und Mitgliedsstatus** — Adresse und E-Mail bleiben intern. Personen
+werden über die Pferde-Bearbeitungsmaske einem oder mehreren Pferden
+zugeordnet. Löschen verschiebt in den Papierkorb.
 
 ## Deckstationen verwalten (`/admin/breeding-stations`)
 

@@ -20,7 +20,7 @@ Datenmodell, Sicherheitskonzept) siehe [`docs/` im Repository](https://github.co
 
 ## Für Endnutzer / Besucher
 
-- [Benutzerhandbuch: Der öffentliche Hengstkatalog](Benutzerhandbuch)
+- [Benutzerhandbuch: Das öffentliche Verzeichnis](Benutzerhandbuch)
 
 ## Weitere Ressourcen
 

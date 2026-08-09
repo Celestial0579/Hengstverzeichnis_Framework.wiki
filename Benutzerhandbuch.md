@@ -1,4 +1,4 @@
-# Benutzerhandbuch: Der öffentliche Hengstkatalog
+# Benutzerhandbuch: Das öffentliche Verzeichnis
 
 Diese Seite richtet sich an alle Besucher der öffentlichen Webseite —
 kein Login erforderlich.
@@ -6,11 +6,11 @@ kein Login erforderlich.
 ## Startseite
 
 Zeigt eine kurze Vorstellung des Verbands/der Seite sowie einige ausgewählte
-aktive Pferde. Über die Navigation gelangt man in den vollständigen Katalog.
+Pferde. Über die Navigation gelangt man in das vollständige Verzeichnis.
 
-## Der Hengstkatalog (`/katalog`)
+## Das Verzeichnis (`/katalog`)
 
-Durchsuchbare, filterbare Liste aller im System erfassten Pferde. Verfügbare
+Durchsuchbare, filterbare Liste aller veröffentlichten Pferde. Verfügbare
 Filter:
 
 - **Freitextsuche** — durchsucht gleichzeitig Name, UELN (auch die
@@ -19,27 +19,46 @@ Filter:
 - **Name**, **UELN**
 - **Geburtsjahr** (von/bis)
 - **Farbe**
-- **Status** (aktiv / inaktiv / verstorben)
+- **Geschlecht** (Hengst / Stute / Wallach)
+- **Rasse** (Freitext mit Vorschlagsliste)
+- **Status** — Zuchtstatus (aktiv / inaktiv) sowie „verstorben"
+  (unabhängig vom Zuchtstatus: ein verstorbenes Tier kann zu Lebzeiten
+  aktiv geführt worden sein)
 - **Züchter**, **Besitzer**, **Deckstation**
 - **Vater**, **Mutter** (Name)
 
 Die Ergebnisliste aktualisiert sich beim Filtern dynamisch (ohne vollständigen
 Seitenneuaufbau).
 
-## Pferde-Detailseite
+## Pferde-Detailseite (`/horse?id=...`)
 
 Zeigt zu einem Pferd:
 
-- Stammdaten (Name, UELN, ausländische UELN, Geburtsjahr, Farbe, Status,
-  Foto, Beschreibung)
+- Stammdaten (Name, UELN, ausländische UELN, Geburtsdatum — falls nur das
+  Jahr bekannt ist, das Geburtsjahr —, Farbe, Geschlecht, Rasse, Stockmaß,
+  Zuchtstatus, ggf. Verstorben-Kennzeichnung mit Todesjahr, Foto,
+  Beschreibung)
 - Deckstation mit Kontaktdaten (falls hinterlegt)
 - **Besitz-/Züchterhistorie**: alle zugeordneten Personen mit Rolle
-  (Züchter/Besitzer/Halter) und Zeitraum
-- **Abstammungstafel (Pedigree)**: automatisch generierter Stammbaum über
-  bis zu **4 Generationen**. Verknüpfte Vorfahren (eigene Datensätze im
+  (Züchter/Besitzer/Halter), Zeitraum sowie — falls erfasst — Ort, Land und
+  Verbands-Mitgliedsstatus. Straße, PLZ und E-Mail-Adressen von Personen
+  werden grundsätzlich **nicht** öffentlich angezeigt.
+- **Abstammungstafel (Pedigree)**: automatisch generierter Stammbaum,
+  standardmäßig über **3 Generationen**, per Umschalter bis zu
+  **6 Generationen**. Verknüpfte Vorfahren (eigene Datensätze im
   System) sind anklickbar und führen zur jeweiligen Detailseite; noch nicht
   verknüpfte Vorfahren (nur Name/UELN bekannt) werden als solche
   gekennzeichnet.
+
+Die frühere Adresse `/hengst?id=...` leitet dauerhaft auf `/horse?id=...`
+weiter — alte Links und Lesezeichen funktionieren weiterhin.
+
+## Fußzeile: Sprache, Farbschema, Projekt-Links
+
+- **Sprachumschalter** (Deutsch/Englisch) für die öffentlichen Seiten
+- **Farbschema** hell/dunkel über den Umschalter in der Navigation
+- Links auf **Handbuch** (dieses Wiki), **Diskussionen**, **Fehler melden**
+  (GitHub Issues) und die **Lizenz** (AGPL-3.0)
 
 ## Rechtliches
 
