@@ -81,3 +81,12 @@ Login. Voraussetzung: SMTP/E-Mail-Versand muss konfiguriert sein (siehe
 - Ein aktives Konto kann nur von **einem** Administrator gleichzeitig auf
   „muss Passwort ändern“ gesetzt werden; danach ist bis zur Änderung nur noch
   die Passwort-Änderungs-Seite erreichbar.
+
+## API-Schlüssel
+
+Im Bearbeitungsformular eines Benutzers sieht der Administrator alle für
+dieses Konto ausgestellten API-Schlüssel (Bezeichnung, Anzeige-Präfix,
+Ausstellungs- und letzter Nutzungszeitpunkt) und kann sie gesammelt
+widerrufen (auditiert). Jede **Passwort-Änderung oder -Rücksetzung entzieht
+automatisch auch allen zuvor ausgestellten API-Schlüsseln des Kontos die
+Gültigkeit** — dieselbe Sicherheitskette, die bestehende Sitzungen beendet.

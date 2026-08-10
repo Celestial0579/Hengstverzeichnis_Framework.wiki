@@ -55,10 +55,17 @@ weiter — alte Links und Lesezeichen funktionieren weiterhin.
 
 ## Fußzeile: Sprache, Farbschema, Projekt-Links
 
-- **Sprachumschalter** (Deutsch/Englisch) für die öffentlichen Seiten
+- **Sprachumschalter** als Auswahlliste für die öffentlichen Seiten — bis zu
+  zwölf Sprachen (Deutsch, Englisch, Dänisch, Niederländisch, Französisch,
+  Luxemburgisch, Italienisch, Tschechisch, Polnisch, Norwegisch/Bokmål,
+  Schwedisch, Finnisch; welche angeboten werden, bestimmt der Betreiber).
+  Funktioniert auch ohne JavaScript. Die Übersetzungen jenseits von
+  Deutsch/Englisch sind maschinell erstellt — Korrekturen willkommen.
 - **Farbschema** hell/dunkel über den Umschalter in der Navigation
 - Links auf **Handbuch** (dieses Wiki), **Diskussionen**, **Fehler melden**
   (GitHub Issues) und die **Lizenz** (AGPL-3.0)
+- Copyright-Zeile mit Betreiber-Copyright und dem Autorenvermerk des
+  Frameworks („Framework © 2026 Tim Heyne")
 
 ## Rechtliches
 

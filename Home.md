@@ -16,6 +16,7 @@ Datenmodell, Sicherheitskonzept) siehe [`docs/` im Repository](https://github.co
 - [Benutzerverwaltung, Login & 2FA](Benutzerverwaltung-Login-2FA)
 - [Blutlinien-Zusammenführung (Match-Tool)](Blutlinien-Zusammenfuehrung)
 - [Papierkorb](Papierkorb)
+- [Updates & Addons](Updates-und-Addons)
 - [DSGVO-Verwaltung](DSGVO-Verwaltung)
 
 ## Für Endnutzer / Besucher

@@ -89,8 +89,23 @@ zugeordnet werden (statt nur als Freitext).
 - **Stamm-URL** der Instanz (überschreibt die automatische Erkennung, z. B.
   wichtig für Links in versendeten E-Mails). Eine Warnung erscheint, falls
   eine unverschlüsselte `http://`-URL eingetragen wird.
+- **Standardsprache** der öffentlichen Seiten (zwölf Sprachen verfügbar;
+  Besucher können sie über den Sprachumschalter im Footer für die eigene
+  Sitzung übersteuern) und **Aktive Sprachen**: je Sprache abschaltbar, ob
+  sie im Umschalter angeboten wird — Deutsch (Quellsprache) und die
+  Standardsprache sind immer aktiv. Die Übersetzungen jenseits von
+  Deutsch/Englisch sind maschinell erstellt; Korrekturen von
+  Muttersprachlern sind willkommen.
 - **System-Reset**: siehe [Installation und Ersteinrichtung](Installation-und-Ersteinrichtung#system-reset)
   — destruktiv, erfordert Bestätigung durch Eingabe von `RESET`.
+
+## E-Mail-Digest (`/admin/digest`, nur Admin)
+
+Optionaler periodischer Bericht per E-Mail über offene Punkte (aktuell:
+offene Blutlinien-Match-Vorschläge und Papierkorb-Einträge nahe der
+30-Tage-Frist). Einstellbar sind Aktivierung, Intervall und die
+**Empfängergruppen** (Mehrfachauswahl, mindestens eine; Standard: Admin +
+Editor). Versendet wird nur, wenn es etwas zu berichten gibt.
 
 ## E-Mail / SMTP-Einstellungen (`/admin/mail-settings`, nur Admin)
 
