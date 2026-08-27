@@ -16,14 +16,26 @@ Managed-Webhosting-Angeboten identisch. Für Docker-Deployment siehe stattdessen
 
 Vor dem Start im Kontrollpanel des Hosters prüfen/einrichten:
 
-- **PHP 8.3** (oder die höchste verfügbare 8.x-Version) mit aktivierter
+- **PHP 8.5** (die vom Projekt geforderte Mindestversion) mit aktivierter
   **`pdo_mysql`-Erweiterung**. Die PHP-Version lässt sich bei praktisch allen
   Hostern pro Domain im Panel umstellen — `pdo_mysql` ist bei den meisten
-  Standard-PHP-Profilen bereits aktiviert.
+  Standard-PHP-Profilen bereits aktiviert. **Bietet der Hoster PHP 8.5 noch
+  nicht an, ist das Paket für diese Version nicht geeignet**; eine ältere
+  Auswahl zu treffen und zu hoffen, ist der schlechteste Weg — die
+  Anwendung wird ausschließlich gegen 8.5 gebaut und geprüft.
+- Weitere Erweiterungen, je nach genutzter Funktion: `mbstring` (zwingend),
+  `openssl` (verschlüsselte Einstellungen und SMTP-Versand), `curl`
+  (Update-Prüfung, Kern-Update, Addon-Store), optional `gd` für
+  [Vorschaubilder](Administration#vorschaubilder-für-pferdefotos) und `ftp`
+  für FTPS als Backup-Ziel. Die vollständige Übersicht steht unter
+  [Installation und Ersteinrichtung](Installation-und-Ersteinrichtung#voraussetzungen).
 - Eine **MySQL-/MariaDB-Datenbank** samt eigenem Datenbank-Benutzer (im Panel
-  anlegen, Zugangsdaten notieren — siehe Schritt 3).
+  anlegen, Zugangsdaten notieren — siehe Schritt 3). Das offizielle
+  Docker-Compose des Projekts fährt MariaDB 11; getestet wird gegen MariaDB.
 - **mod_rewrite** aktiv (bei Apache-basiertem Shared-Hosting in Deutschland
-  praktisch immer Standard).
+  praktisch immer Standard). `mod_headers` und `mod_expires` werden zusätzlich
+  genutzt, sind aber nicht zwingend — fehlt eines, entfallen lediglich die
+  darüber gesetzten Sicherheits-Header bzw. Caching-Regeln.
 - Ein **FTP-/SFTP-Client** (z. B. FileZilla) oder der Datei-Manager im Panel.
 - Die Domain/Subdomain ist bereits im Hosting-Account eingerichtet (DNS zeigt
   auf das Hosting-Paket).
@@ -68,11 +80,16 @@ zusätzlich auf die korrekte Auswertung der `.htaccess`.
 
 ## Schritt 3: Schreibrechte setzen
 
-Der PHP-Prozess braucht Schreibzugriff auf zwei Ordner:
+Der PHP-Prozess braucht Schreibzugriff auf diese Ordner:
 
 - `config/` — der Setup-Wizard legt hier `db_config.php` mit den
   Zugangsdaten ab.
-- `public/uploads/` — hochgeladene Pferdebilder.
+- `storage/horses/` — die Pferdefotos. **Seit 0.8.0 liegen sie hier**,
+  ausserhalb des Webroots, und nicht mehr unter `public/uploads/horses`.
+- `storage/logs/` — das Fehlerprotokoll.
+- `public/uploads/` — Logo und weitere hochgeladene Dateien.
+- `plugins/` — nur nötig, wenn Addons über den Store installiert werden
+  sollen; ohne Schreibrecht bleibt nur das manuelle Hochladen per FTP.
 
 Bei den meisten Managed-Hostern läuft PHP bereits unter dem eigenen
 Account-Benutzer (z. B. über PHP-FPM oder `suexec`), sodass die Standard-
@@ -158,8 +175,14 @@ Testmail-Funktion direkt im Admin-Bereich prüfen.
 
 - **Datenbank:** Export über phpMyAdmin (oder das Datenbank-Tool im Panel)
   bzw. automatisierte Backups des Hosters, falls vorhanden.
-- **`public/uploads/`:** enthält hochgeladene Pferdebilder, regelmäßig per
-  FTP sichern oder über automatisierte Datei-Backups des Hosters.
+- **`storage/horses/`:** enthält die **Pferdefotos**, regelmäßig per FTP
+  sichern. **Seit 0.8.0 liegen sie hier** und nicht mehr in
+  `public/uploads/horses` — wer noch nach der alten Anleitung sichert, hat
+  keine Pferdefotos im Backup.
+- **`public/uploads/`:** enthält das Logo und weitere hochgeladene Dateien.
+- **`plugins/`:** der Code der installierten Addons. Ohne diesen Ordner zeigt
+  die Datenbank nach einer Wiederherstellung aktivierte Addons an, deren
+  Dateien fehlen.
 - **`config/db_config.php`:** enthält Zugangsdaten und den `APP_KEY`.
   Getrennt vom übrigen Code, aber **niemals unverschlüsselt öffentlich**
   sichern. Ein Verlust des `APP_KEY` macht bereits verschlüsselt gespeicherte
@@ -167,13 +190,34 @@ Testmail-Funktion direkt im Admin-Bereich prüfen.
 
 ## Update auf eine neue Version
 
-1. Neues Release als ZIP herunterladen.
-2. Per FTP hochladen und bestehende Dateien überschreiben — dabei
-   **`config/db_config.php`** und **`public/uploads/`** aussparen bzw. beim
-   Upload nicht überschreiben, da sie lokale Zugangsdaten bzw. hochgeladene
-   Bilder enthalten.
-3. Schema-Änderungen werden automatisch beim nächsten Seitenaufruf
-   nachgezogen — kein manueller Migrationsschritt nötig.
+> ⚠️ **Beim Update per FTP sichern Sie selbst.** Das Pflicht-Backup, das die
+> Anwendung sonst erzwingt, greift nur beim Update über **Admin → Updates**.
+> Beim Hochladen per FTP läuft kein Update-Code der Anwendung — die
+> Datenbank-Migration startet trotzdem, und zwar beim **ersten Seitenaufruf**
+> nach dem Upload. Das Backup muss also vorher liegen.
+
+1. **Sichern** — Datenbank, `storage/horses/`, `public/uploads/`, `plugins/`
+   und `config/db_config.php` (siehe [Backup](#backup)).
+2. Neues Release als ZIP herunterladen.
+3. Per FTP hochladen und bestehende Dateien überschreiben — dabei
+   **`config/db_config.php`**, **`public/uploads/`**, **`storage/horses/`**
+   und **`plugins/`** aussparen bzw. nicht überschreiben: Sie enthalten lokale
+   Zugangsdaten, hochgeladene Bilder und die installierten Addons.
+4. Schema-Änderungen werden automatisch beim nächsten Seitenaufruf
+   nachgezogen — kein manueller Migrationsschritt nötig. Rufen Sie diesen
+   ersten Aufruf **selbst** auf, statt ihn einem Besucher zu überlassen.
+5. **Nachkontrolle:** unter **Admin → Updates → „Unversehrtheit des
+   Codebaums"** gegen die veröffentlichte Liste prüfen. Das ist der
+   zuverlässigste Weg festzustellen, ob der Upload vollständig durchgelaufen
+   ist (siehe [Updates & Addons](Updates-und-Addons#unversehrtheit-des-codebaums-prüfen)).
+
+> ⚠️ **Ein FTP-Upload löscht nichts.** Dateien, die eine neue Version nicht
+> mehr mitbringt, bleiben liegen — und in einem Fall gewinnen sie sogar gegen
+> die neue Fassung: Beim Sprung auf 0.9.0 überschatten die alten
+> Kern-Sprachdateien die neuen Sprach-Addons, und die Oberfläche zeigt
+> stillschweigend die Übersetzungen der Vorversion. Die Integritätsprüfung
+> listet solche Reste unter „zusätzliche Dateien" auf. Einzelheiten unter
+> [Upgrade von 0.8 auf 0.9](Upgrade-von-0.8-auf-0.9).
 
 ## Troubleshooting
 

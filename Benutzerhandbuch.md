@@ -34,15 +34,21 @@ Seitenneuaufbau).
 
 Zeigt zu einem Pferd:
 
-- Stammdaten (Name, UELN, ausländische UELN, Geburtsdatum — falls nur das
-  Jahr bekannt ist, das Geburtsjahr —, Farbe, Geschlecht, Rasse, Stockmaß,
-  Zuchtstatus, ggf. Verstorben-Kennzeichnung mit Todesjahr, Foto,
-  Beschreibung)
+- Stammdaten (Name, UELN, ausländische UELN, Geburtsdatum, Farbe, Geschlecht,
+  Rasse, Stockmaß, Zuchtstatus, ggf. Verstorben-Kennzeichnung mit Todesjahr,
+  Foto, Beschreibung). Ist zu einem Pferd nur das **Geburtsjahr** bekannt,
+  steht dort auch nur das Jahr und nicht ein erfundener Tag — die Redaktion
+  pflegt das je Datensatz.
+- **Fotos und Videos**: Unterhalb der Stammdaten steht eine Galerie mit allen
+  weiteren hinterlegten Medien (das Hauptbild erscheint bereits oben). Bilder
+  lassen sich in einer Großansicht öffnen, Videolinks führen zu YouTube oder
+  Vimeo.
 - Deckstation mit Kontaktdaten (falls hinterlegt)
-- **Besitz-/Züchterhistorie**: alle zugeordneten Personen mit Rolle
-  (Züchter/Besitzer/Halter), Zeitraum sowie — falls erfasst — Ort, Land und
-  Verbands-Mitgliedsstatus. Straße, PLZ und E-Mail-Adressen von Personen
-  werden grundsätzlich **nicht** öffentlich angezeigt.
+- **Besitz-/Züchterhistorie**: alle zugeordneten Kontakte mit Rolle
+  (Züchter/Besitzer/Halter), Zeitraum sowie — falls erfasst — Ort und Land.
+  Straße, PLZ, Telefonnummern und E-Mail-Adressen werden nur angezeigt, wenn
+  der Betreiber sie für diesen Kontakt ausdrücklich freigegeben hat; die
+  Vorgabe ist, dass sie intern bleiben.
 - **Abstammungstafel (Pedigree)**: automatisch generierter Stammbaum,
   standardmäßig über **3 Generationen**, per Umschalter bis zu
   **6 Generationen**. Verknüpfte Vorfahren (eigene Datensätze im
@@ -53,14 +59,30 @@ Zeigt zu einem Pferd:
 Die frühere Adresse `/hengst?id=...` leitet dauerhaft auf `/horse?id=...`
 weiter — alte Links und Lesezeichen funktionieren weiterhin.
 
+## Kontaktseite (`/kontakt?id=...`)
+
+Züchter, Besitzer, Halter und Deckstationen sind seit 0.8.0 **Kontakte** und
+haben eine gemeinsame öffentliche Seite. Sie zeigt — sofern der Betreiber den
+Kontakt veröffentlicht hat — Name, Ort, Bundesland/Kanton, Land, die Website
+und das Züchter-Kennzeichen, dazu die zugeordneten Pferde.
+
+**Anschrift, E-Mail, Telefon und Ansprechpartner erscheinen nur, wenn der
+Betreiber sie für diesen Kontakt ausdrücklich freigegeben hat.** Ohne diese
+Freigabe bleiben sie intern.
+
+Die früheren Adressen `/person?id=...` und `/station?id=...` leiten dauerhaft
+hierher weiter.
+
 ## Fußzeile: Sprache, Farbschema, Projekt-Links
 
-- **Sprachumschalter** als Auswahlliste für die öffentlichen Seiten — bis zu
-  zwölf Sprachen (Deutsch, Englisch, Dänisch, Niederländisch, Französisch,
-  Luxemburgisch, Italienisch, Tschechisch, Polnisch, Norwegisch/Bokmål,
-  Schwedisch, Finnisch; welche angeboten werden, bestimmt der Betreiber).
-  Funktioniert auch ohne JavaScript. Die Übersetzungen jenseits von
-  Deutsch/Englisch sind maschinell erstellt — Korrekturen willkommen.
+- **Sprachumschalter** als Auswahlliste für die öffentlichen Seiten. Deutsch
+  und Englisch bringt die Anwendung immer mit; zehn weitere (Dänisch,
+  Niederländisch, Französisch, Luxemburgisch, Italienisch, Tschechisch,
+  Polnisch, Norwegisch/Bokmål, Schwedisch, Finnisch) kann der Betreiber als
+  Zusatzmodul installieren. Angeboten wird nur, was tatsächlich verfügbar und
+  freigeschaltet ist. Funktioniert auch ohne JavaScript. Die Übersetzungen
+  jenseits von Deutsch/Englisch sind maschinell erstellt — Korrekturen
+  willkommen.
 - **Farbschema** hell/dunkel über den Umschalter in der Navigation
 - Links auf **Handbuch** (dieses Wiki), **Diskussionen**, **Fehler melden**
   (GitHub Issues) und die **Lizenz** (AGPL-3.0)

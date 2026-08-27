@@ -12,11 +12,12 @@ Datenmodell, Sicherheitskonzept) siehe [`docs/` im Repository](https://github.co
 
 - [Installation und Ersteinrichtung](Installation-und-Ersteinrichtung)
 - [Deployment auf klassischem Managed Webhosting](Managed-Webhosting-Deployment) – z. B. Hetzner, Strato, IONOS
-- [Administration](Administration) – Dashboard, Pferde, Personen, Deckstationen, Einstellungen
+- [Administration](Administration) – Dashboard, Pferde, Kontakte, Einstellungen
 - [Benutzerverwaltung, Login & 2FA](Benutzerverwaltung-Login-2FA)
 - [Blutlinien-Zusammenführung (Match-Tool)](Blutlinien-Zusammenfuehrung)
 - [Papierkorb](Papierkorb)
-- [Updates & Addons](Updates-und-Addons)
+- [Updates & Addons](Updates-und-Addons) – Update-Wege, Baumordnung, Integritätsprüfung
+- [Upgrade von 0.8 auf 0.9](Upgrade-von-0.8-auf-0.9) – **für bestehende Installationen: vorher lesen**
 - [DSGVO-Verwaltung](DSGVO-Verwaltung)
 
 ## Für Endnutzer / Besucher

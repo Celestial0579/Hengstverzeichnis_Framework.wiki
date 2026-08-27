@@ -8,8 +8,30 @@ im Repository — hier eine praxisorientierte Schritt-für-Schritt-Anleitung.
 ## Voraussetzungen
 
 - Ein Server mit **Docker & Docker Compose** (empfohlen), *oder*
-- Klassisches Webhosting mit **PHP 8.3**, der PDO-MySQL-Erweiterung und
-  **MySQL/MariaDB**
+- Klassisches Webhosting mit **PHP 8.5**, der Erweiterung `pdo_mysql` und
+  einer **MySQL-/MariaDB-Datenbank**
+
+**PHP 8.5 ist die geforderte Mindestversion** (`composer.json`: `>=8.5`).
+Das offizielle Docker-Image baut auf `php:8.5-apache`, die mitgelieferte
+`docker-compose.yml` startet **MariaDB 11**.
+
+Je nach genutzter Funktion kommen weitere PHP-Erweiterungen dazu. Auf
+klassischem Webhosting lohnt der Blick ins Panel, bevor man anfängt:
+
+| Erweiterung | wird gebraucht für |
+|---|---|
+| `pdo_mysql` | **zwingend** — die Datenbankverbindung |
+| `mbstring` | **zwingend** — u. a. die Anmeldung und der CSV-Import |
+| `openssl` | verschlüsselt gespeicherte Werte (z. B. das SMTP-Passwort) und der SMTP-Versand |
+| `curl` | Update-Prüfung, Kern-Update, Addon-Store und Anmeldung über einen externen Anbieter |
+| `gd` | nur für [Vorschaubilder](Administration#vorschaubilder-für-pferdefotos) — im offiziellen Docker-Image bewusst **nicht** enthalten |
+| `ftp` | nur, wenn FTPS als Backup-Ziel genutzt wird |
+
+Bei Apache müssen **`mod_rewrite`**, **`mod_headers`** und **`mod_expires`**
+verfügbar sein; das Docker-Image schaltet alle drei selbst ein. `mod_rewrite`
+ist zwingend (ohne es erreicht keine Anfrage die Anwendung), die beiden
+anderen liefern Sicherheits-Header und Caching-Regeln und sind in der
+`.htaccess` jeweils in einen `IfModule`-Block gefasst.
 
 ## Variante A: Installation mit Docker (empfohlen)
 
@@ -104,13 +126,30 @@ Client-IP-Erkennung“.
 
 ## Backups
 
-Für ein vollständiges Backup werden zwei Dinge benötigt:
+Für ein vollständiges Backup werden drei Dinge benötigt:
 
-- **Die Datenbank** (enthält alle Pferde-, Personen-, Nutzer- und
+- **Die Datenbank** (enthält alle Pferde-, Kontakt-, Nutzer- und
   Einstellungsdaten) — regulärer `mysqldump`/`mariabackup` der konfigurierten
   Datenbank.
+- **Die Pferdefotos** unter `storage/horses` (bei Docker das Volume
+  `horses_data`).
 - **Der Uploads-Ordner** (`public/uploads`, bei Docker das Volume
-  `uploads_data`) — enthält hochgeladene Pferdebilder.
+  `uploads_data`) — enthält das Logo und weitere hochgeladene Dateien.
+
+> ⚠️ **Wer von einer Anleitung vor 0.8.0 kommt, sichert zu wenig.** Bis
+> einschließlich 0.7 lagen die Pferdefotos in `public/uploads/horses`. Seit
+> 0.8.0 liegen sie unter **`storage/horses`**, also außerhalb des Webroots —
+> ein Backup, das nur `public/uploads` mitnimmt, enthält seitdem **kein
+> einziges Pferdefoto mehr**, und das fällt erst beim Zurückspielen auf.
+
+Wer zusätzlich über den Addon-Store installierte Addons behalten will, sichert
+auch **`plugins/`** (bei Docker das Volume `plugins_data`) — die Datenbank
+merkt sich, welche Addons aktiv sind, den Code dazu aber nicht.
+
+Die eingebaute Sicherung unter **Admin → Backups** nimmt mit der Option
+„Hochgeladene Dateien mitsichern" beide Bildverzeichnisse zusammen auf; im
+Archiv liegen die Pferdefotos weiterhin unter `uploads/horses`, damit sich
+ältere Sicherungen unverändert zurückspielen lassen.
 
 `config/db_config.php` (bei klassischem Hosting) bzw. die `.env`-Datei (bei
 Docker) enthalten Zugangsdaten und den `APP_KEY` und sollten getrennt vom
@@ -121,7 +160,7 @@ das SMTP-Passwort) unlesbar — diese müssten danach neu eingerichtet werden.
 ## System-Reset
 
 Im Admin-Bereich unter **Systemeinstellungen** existiert eine Funktion zum
-vollständigen Zurücksetzen des Systems: Pferde, Personen, Deckstationen,
+vollständigen Zurücksetzen des Systems: Pferde, Kontakte,
 Benutzer, Einstellungen und offene DSGVO-Anfragen werden gelöscht, das
 **Audit-Log bleibt erhalten**. Zur Bestätigung muss das Wort `RESET` in ein
 Textfeld eingegeben werden. Anschließend wird die Datenbank-Konfigurationsdatei
